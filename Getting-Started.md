@@ -22,7 +22,7 @@ sudo pip install virtualenvwrapper
 ### Install Nginx
 #### on Ubuntu
 ```
-$ sudo apt-get install Nginx
+$ sudo apt-get install nginx
 ```
 ##### Notes
 > * The part of the Nginx's config file we need resides in `/etc/nginx/sites-enabled/default`.
