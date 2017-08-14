@@ -44,6 +44,8 @@ $ git pull origin master
 # change directory to web
 $ cd web/
 $ sudo pip install -r requirements.txt
+# Download model from s3
+$ sudo python download_model_From_s3.py
 ```
 
 ## Nginx configuration
@@ -72,4 +74,25 @@ http {
 
 # Restart the nginx
 $ sudo service nginx restart
+```
+
+## Deploying code
+### Tmux
+> We use tmux to deploy our code. tmux is a software application that can be used to multiplex several virtual consoles, allowing a user to access multiple separate terminal sessions inside a single terminal window or remote terminal session.
+```
+# Create a tmux session for word server
+$ tmux new -s word-server   # new session with name word-server will be created and attached
+# run word server 
+$ python wordserver.py
+# Detach from the session using `cntrl + b` and `d`
+# Create another tmux session for web server
+$ tmux new -s web    # session named web will be created and attached
+# Run the web server
+$ cd web/  # change directory
+$ uwsgi --http-socket :9090 --plugin python --wsgi-file wsgi.py --callable app
+# Detach from the session using `cntrl + b` and `d`
+# If you want to see the list of tmux sessions
+$ tmux list-sessions
+# To attach to existing sessions
+$ tmux attach -t web/word-server 
 ```
