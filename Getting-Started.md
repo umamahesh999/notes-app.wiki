@@ -36,3 +36,40 @@ $ brew install nginx
 > * nginx's config file is in `/usr/local/etc/nginx/nginx.conf`.
 > * To edit the config file or run nginx, you need to use sudo: `sudo nano /usr/local/etc/nginx/nginx.conf` and `sudo nginx ...`
 
+## Setting up code
+```
+1. Pull the code from GitHub
+$ git pull origin master
+2. Install required python packages
+# change directory to web
+$ cd web/
+$ sudo pip install -r requirements.txt
+```
+
+## Nginx configuration
+```
+# Edit nginx configuration
+$ sudo vim /etc/nginx/nginx.conf
+# add below configuration.
+
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+
+events {
+        worker_connections 768;
+        # multi_accept on;
+}
+
+http {
+        server {
+                listen 80;
+                location / {
+                        proxy_pass http://0.0.0.0:9090;
+                }
+        }
+}
+
+# Restart the nginx
+$ sudo service nginx restart
+```
